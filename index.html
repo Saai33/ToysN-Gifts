@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToysN'Gifts - Unwrap Joy Every Day</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animate.css for animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --baby-pink: #ffb6c1;
+            --sky-blue: #87cefa;
+            --soft-yellow: #fffacd;
+            --mint-green: #98fb98;
+            --lavender: #e6e6fa;
+            --peach: #ffdab9;
+            --bright-pink: #ee65ae;
+            --bright-blue: #00bfff;
+            --bright-yellow: #ffff00;
+            --bright-green: #32cd32;
+            --bright-purple: #afa1cd;
+            --bright-orange: #ff8c00;
+            --bright-red: #ec9393;
+            --bright-teal: #00ced1;
+            --rainbow-gradient: linear-gradient(90deg, #ff1493, #00bfff, #ffff00, #32cd32, #9370db, #ff8c00);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #fff0f5 0%, #f0f8ff 100%);
+            color: #333;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Fredoka One', cursive;
+            color: #ff1493 !important; /* Bright pink for all headings */
+        }
+        
+        .cute-font {
+            font-family: 'Comic Neue', cursive;
+            color: #ff8c00 !important; /* Bright orange for cute text */
+        }
+        
+        p {
+            color: #ff1493 !important; /* Bright pink for paragraphs */
+        }
+        
+        .lead {
+            color: #00bfff !important; /* Bright blue for lead text */
+            font-weight: 700 !important;
+        }
+        
+        .card-text {
+            color: #ff1493 !important; /* Bright pink for card text */
+        }
+        
+        /* Custom animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(5deg); }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(255, 20, 147, 0.7); }
+            50% { box-shadow: 0 0 30px rgba(255, 20, 147, 0.9), 0 0 60px rgba(255, 215, 0, 0.6); }
+        }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Custom utility classes */
+        .pastel-bg {
+            background: linear-gradient(135deg, var(--baby-pink), var(--lavender), var(--mint-green));
+        }
+        
+        .rainbow-text {
+            background: var(--rainbow-gradient);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+            animation: rainbow 3s ease infinite;
+        }
+        
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .blinking {
+            animation: blink 2s infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        .spin-slow {
+            animation: spin-slow 10s linear infinite;
+        }
+        
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        .wiggle {
+            animation: wiggle 1s infinite;
+        }
+        
+        .shimmer-effect {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            background-size: 1000px 100%;
+            animation: shimmer 3s infinite;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
+        }
+        
+        .btn-glow {
+            background: linear-gradient(90deg, var(--bright-pink), var(--bright-orange));
+            border: none;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-glow:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 20, 147, 0.8);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 8px;
+            background: var(--rainbow-gradient);
+            border-radius: 10px;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--lavender);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--rainbow-gradient);
+            border-radius: 10px;
+        }
+        
+        /* Star animations */
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #fff, 0 0 30px #fff;
+        }
+        
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem !important;
+            }
+            
+            .section-title {
+                font-size: 2.2rem !important;
+            }
+        }
+        
+        /* Hero image container */
+        .hero-image-container {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 8px solid white;
+        }
+        
+        /* Product image hover effect */
+        .product-image {
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        
+        /* Ripple effect for buttons */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .ripple:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(40, 40);
+                opacity: 0;
+            }
+        }
+        
+        /* Bright text colors */
+        .text-bright-pink { color: #ff1493 !important; }
+        .text-bright-blue { color: #00bfff !important; }
+        .text-bright-yellow { color: #ffff00 !important; }
+        .text-bright-green { color: #32cd32 !important; }
+        .text-bright-purple { color: #9370db !important; }
+        .text-bright-orange { color: #ff8c00 !important; }
+        .text-bright-red { color: #ee8e8e !important; }
+        .text-bright-teal { color: #00ced1 !important; }
+    </style>
+    
+    <!-- Configure Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'baby-pink': '#ffb6c1',
+                        'sky-blue': '#87cefa',
+                        'soft-yellow': '#fffacd',
+                        'mint-green': '#98fb98',
+                        'lavender': '#e6e6fa',
+                        'peach': '#ffdab9',
+                        'bright-pink': '#ff1493',
+                        'bright-blue': '#00bfff',
+                        'bright-yellow': '#ffff00',
+                        'bright-green': '#32cd32',
+                        'bright-purple': '#9370db',
+                        'bright-orange': '#ff8c00',
+                    },
+                    fontFamily: {
+                        'cute': ['Comic Neue', 'cursive'],
+                        'fun': ['Fredoka One', 'cursive'],
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'spin-slower': 'spin 15s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Confetti container -->
+    <div id="confetti-container"></div>
+    
+    <!-- Header/Navigation -->
+    <header class="fixed-top shadow-lg" style="background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 3px solid #ff1493;">
+        <nav class="navbar navbar-expand-lg navbar-light py-2">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center animate__animated animate__bounceIn" href="#">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center me-3 shadow-lg" style="width: 60px; height: 60px; background: var(--rainbow-gradient);">
+                        <i class="fas fa-gift text-white fs-3"></i>
+                    </div>
+                    <div>
+                        <h1 class="h3 mb-0 rainbow-text fw-bold">ToysN'Gifts</h1>
+                        <p class="mb-0 cute-font" style="color: #eb53a4; font-size: 0.8rem;">Unwrap joy every day</p>
+                    </div>
+                </a>
+                
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars fs-4" style="color: #eb53a4;"></i>
+                </button>
+                
+                <div class="collapse navbar-collapse animate__animated animate__fadeInDown" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item mx-2">
+                            <a class="nav-link fw-bold position-relative cute-font fs-5 text-bright-pink" href="#home">
+                                <i class="fas fa-home me-1"></i> Home
+                                <span class="position-absolute bottom-0 start-0 w-0 h-1 bg-pink transition-all duration-300 nav-link-underline" style="background: var(--rainbow-gradient);"></span>
+                            </a>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <a class="nav-link fw-bold cute-font fs-5 text-bright-blue" href="#about">
+                                <i class="fas fa-info-circle me-1"></i> About Us
+                            </a>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <a class="nav-link fw-bold cute-font fs-5 text-bright-green" href="#products">
+                                <i class="fas fa-box-open me-1"></i> Products
+                            </a>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <a class="nav-link fw-bold cute-font fs-5 text-bright-purple" href="#services">
+                                <i class="fas fa-concierge-bell me-1"></i> Services
+                            </a>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <a class="nav-link fw-bold cute-font fs-5 text-bright-orange" href="#contact">
+                                <i class="fas fa-envelope me-1"></i> Contact
+                            </a>
+                        </li>
+                        <li class="nav-item mx-2">
+                            <a class="nav-link fw-bold cute-font fs-5 text-bright-pink" href="#location">
+                                <i class="fas fa-map-marker-alt me-1"></i> Location
+                            </a>
+                        </li>
+                    </ul>
+                    
+                    <button class="btn btn-glow rounded-pill ms-lg-4 mt-3 mt-lg-0 px-4 py-2 fw-bold cute-font ripple" id="cart-btn">
+                        <i class="fas fa-shopping-cart me-2"></i> Cart
+                        <span class="badge rounded-pill bg-light text-dark ms-1" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="position-relative overflow-hidden pt-5" style="padding-top: 100px !important; background: linear-gradient(135deg, var(--baby-pink) 0%, var(--lavender) 50%, var(--mint-green) 100%); min-height: 90vh; display: flex; align-items: center;">
+        <!-- Animated floating elements -->
+        <div class="floating-element" style="top: 10%; left: 5%; width: 80px; height: 80px;">
+            <i class="fas fa-cloud text-white fs-1 floating" style="font-size: 4rem !important; text-shadow: 0 0 20px white;"></i>
+        </div>
+        <div class="floating-element" style="top: 15%; right: 8%; width: 100px; height: 100px;">
+            <i class="fas fa-star text-yellow-300 fs-1 blinking spin-slow" style="font-size: 5rem !important; text-shadow: 0 0 30px yellow;"></i>
+        </div>
+        <div class="floating-element" style="bottom: 20%; left: 10%; width: 90px; height: 90px;">
+            <i class="fas fa-heart text-red-400 fs-1 bounce" style="font-size: 4.5rem !important; text-shadow: 0 0 20px red; animation-delay: 0.5s;"></i>
+        </div>
+        <div class="floating-element" style="bottom: 15%; right: 15%; width: 70px; height: 70px;">
+            <i class="fas fa-birthday-cake text-purple-400 fs-1 floating" style="font-size: 3.5rem !important; text-shadow: 0 0 15px purple; animation-delay: 1s;"></i>
+        </div>
+        
+        <!-- Balloon animations -->
+        <div class="floating-element" style="top: 25%; left: 15%;">
+            <div class="position-relative">
+                <i class="fas fa-circle text-red-500 fs-3 floating" style="font-size: 3rem !important;"></i>
+                <div style="position: absolute; top: 50px; left: 24px; width: 3px; height: 80px; background: linear-gradient(to bottom, #ccc, #fff);"></div>
+            </div>
+        </div>
+        <div class="floating-element" style="top: 30%; right: 20%;">
+            <div class="position-relative">
+                <i class="fas fa-circle text-blue-500 fs-3 floating" style="font-size: 2.5rem !important; animation-delay: 0.7s;"></i>
+                <div style="position: absolute; top: 45px; left: 20px; width: 3px; height: 70px; background: linear-gradient(to bottom, #ccc, #fff);"></div>
+            </div>
+        </div>
+        
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="animate__animated animate__slideInLeft">
+                        <h1 class="hero-title display-3 fw-bold mb-4 rainbow-text" style="text-shadow: 3px 3px 0 rgba(0,0,0,0.1);">Welcome to ToysN'Gifts</h1>
+                        <h2 class="h2 mb-4 cute-font text-bright-blue" style="font-size: 2.2rem;">Unwrap joy every day</h2>
+                        <p class="lead mb-5 fs-4 cute-font text-bright-blue" style="line-height: 1.8;">
+                            Discover the most magical selection of toys and gifts that bring smiles to faces of all ages. From cuddly plushies to educational kits, we have something special for everyone!
+                        </p>
+                        <button class="btn btn-glow rounded-pill px-5 py-3 fw-bold fs-5 pulse-glow ripple cute-font" id="shop-now-btn">
+                            Shop Now <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                        <button class="btn btn-outline-light rounded-pill px-5 py-3 fw-bold fs-5 ms-3 cute-font border-3 text-bright-pink" style="border-color: #ff1493 !important;">
+                            Explore <i class="fas fa-gift ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image-container animate__animated animate__slideInRight">
+                        <img src="https://images.unsplash.com/photo-1576502200916-3808e07386a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1065&q=80" class="img-fluid w-100" alt="Colorful toys and gifts" style="height: 500px; object-fit: cover;">
+                        <div class="shimmer-effect position-absolute top-0 start-0 w-100 h-100"></div>
+                        <!-- Animated elements around the image -->
+                        <div class="position-absolute top-0 start-0 translate-middle">
+                            <i class="fas fa-star text-yellow-400 fs-2 blinking" style="font-size: 3rem !important;"></i>
+                        </div>
+                        <div class="position-absolute top-0 end-0 translate-middle">
+                            <i class="fas fa-heart text-red-400 fs-2 bounce" style="font-size: 3rem !important; animation-delay: 0.7s;"></i>
+                        </div>
+                        <div class="position-absolute bottom-0 start-0 translate-middle">
+                            <i class="fas fa-gem text-teal-400 fs-2 spin-slow" style="font-size: 3rem !important;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bouncing toys at the bottom -->
+        <div class="position-absolute bottom-0 start-0 w-100 overflow-hidden" style="height: 100px;">
+            <div class="d-flex justify-content-around">
+                <i class="fas fa-car text-blue-500 fs-1 bounce" style="font-size: 3rem !important; animation-delay: 0.2s;"></i>
+                <i class="fas fa-robot text-green-500 fs-1 bounce" style="font-size: 3rem !important; animation-delay: 0.4s;"></i>
+                <i class="fas fa-dragon text-red-500 fs-1 bounce" style="font-size: 3rem !important; animation-delay: 0.6s;"></i>
+                <i class="fas fa-plane text-purple-500 fs-1 bounce" style="font-size: 3rem !important; animation-delay: 0.8s;"></i>
+                <i class="fas fa-futbol text-orange-500 fs-1 bounce" style="font-size: 3rem !important; animation-delay: 1s;"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-5 position-relative" style="background: linear-gradient(135deg, var(--soft-yellow) 0%, var(--peach) 100%);">
+        <!-- Background stars -->
+        <div id="stars-container"></div>
+        
+        <div class="container py-5">
+            <h2 class="text-center section-title display-4 fw-bold mb-5 rainbow-text animate__animated">About Us</h2>
+            
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="card border-0 shadow-lg rounded-4 p-4 mb-4" style="background: rgba(255, 255, 255, 0.9);">
+                        <p class="fs-4 mb-4 cute-font text-bright-pink">
+                            At <span class="fw-bold rainbow-text">ToysN'Gifts</span>, we believe every day is an opportunity to spread joy. Since 2010, we've been curating the most delightful toys and gifts that bring smiles to children and adults alike.
+                        </p>
+                        <p class="fs-4 cute-font text-bright-pink">
+                            Our rainbow pastel-themed store is a wonderland of imagination, creativity, and fun. We carefully select each item to ensure it meets our standards of quality, safety, and sheer delightfulness!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Animated Cards -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden card-hover animate__animated">
+                        <div class="card-body p-4 text-center" style="background: linear-gradient(135deg, var(--baby-pink), var(--peach));">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-4 shadow" style="width: 100px; height: 100px; background-color: rgba(255,255,255,0.3); border: 5px solid white;">
+                                <i class="fas fa-book-open fs-2 text-white" style="font-size: 3rem !important;"></i>
+                            </div>
+                            <h3 class="card-title h3 fw-bold mb-3 text-white">Our Story</h3>
+                            <p class="card-text text-white fs-5 cute-font">
+                                Founded by two childhood friends who never lost their sense of wonder. We started with a small cart in the local park and now have a magical store filled with joy!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden card-hover animate__animated">
+                        <div class="card-body p-4 text-center" style="background: linear-gradient(135deg, var(--sky-blue), var(--mint-green));">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-4 shadow" style="width: 100px; height: 100px; background-color: rgba(255,255,255,0.3); border: 5px solid white;">
+                                <i class="fas fa-hands-helping fs-2 text-white" style="font-size: 3rem !important;"></i>
+                            </div>
+                            <h3 class="card-title h3 fw-bold mb-3 text-white">What We Do</h3>
+                            <p class="card-text text-white fs-5 cute-font">
+                                We curate the most magical toys and gifts, provide exceptional customer service, and create unforgettable unboxing experiences for all ages.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden card-hover animate__animated">
+                        <div class="card-body p-4 text-center" style="background: linear-gradient(135deg, var(--lavender), var(--soft-yellow));">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-4 shadow" style="width: 100px; height: 100px; background-color: rgba(255,255,255,0.3); border: 5px solid white;">
+                                <i class="fas fa-child fs-2 text-white" style="font-size: 3rem !important;"></i>
+                            </div>
+                            <h3 class="card-title h3 fw-bold mb-3 text-white">Why Kids Love Us</h3>
+                            <p class="card-text text-white fs-5 cute-font">
+                                From our colorful displays to our interactive toy stations, we create an immersive experience where imagination runs free and every visit feels like a celebration!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team photos -->
+            <div class="row mt-5 g-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden card-hover">
+                        <img src="https://images.unsplash.com/photo-1600881333169-9eef8a6c8acc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Toy store interior" style="height: 250px; object-fit: cover;">
+                        <div class="card-body text-center" style="background: linear-gradient(135deg, #ffb6c1, #87cefa);">
+                            <h4 class="card-title fw-bold text-white">Our Magical Store</h4>
+                            <p class="card-text text-white cute-font mt-2">A wonderland of toys and imagination</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden card-hover">
+                        <img src="https://images.unsplash.com/photo-1587654780298-8c6d6b2c8b2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Happy kids playing" style="height: 250px; object-fit: cover;">
+                        <div class="card-body text-center" style="background: linear-gradient(135deg, #98fb98, #fffacd);">
+                            <h4 class="card-title fw-bold text-white">Happy Customers</h4>
+                            <p class="card-text text-white cute-font mt-2">Smiles and laughter every day</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden card-hover">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Colorful toys" style="height: 250px; object-fit: cover;">
+                        <div class="card-body text-center" style="background: linear-gradient(135deg, #e6e6fa, #ffdab9);">
+                            <h4 class="card-title fw-bold text-white">Toy Wonderland</h4>
+                            <p class="card-text text-white cute-font mt-2">Endless fun and creativity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-5 position-relative" style="background: linear-gradient(135deg, var(--lavender) 0%, var(--baby-pink) 100%);">
+        <!-- Floating balloons -->
+        <div class="floating-element" style="top: 10%; right: 5%;">
+            <div class="position-relative">
+                <i class="fas fa-circle text-purple-500 fs-3 floating" style="font-size: 4rem !important; animation-delay: 0.3s;"></i>
+                <div style="position: absolute; top: 65px; left: 32px; width: 3px; height: 100px; background: linear-gradient(to bottom, #ccc, #fff);"></div>
+            </div>
+        </div>
+        
+        <div class="container py-5">
+            <h2 class="text-center section-title display-4 fw-bold mb-5 rainbow-text animate__animated">Our Products</h2>
+            
+            <!-- Category Filters -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <button class="btn rounded-pill px-4 py-3 filter-btn active cute-font fs-5" data-filter="all" style="background: var(--rainbow-gradient); color: white; border: none;">All Products</button>
+                        <button class="btn rounded-pill px-4 py-3 filter-btn cute-font fs-5" data-filter="toys" style="background-color: var(--bright-pink); color: white; border: none;">Toys</button>
+                        <button class="btn rounded-pill px-4 py-3 filter-btn cute-font fs-5" data-filter="gifts" style="background-color: var(--bright-blue); color: white; border: none;">Gifts</button>
+                        <button class="btn rounded-pill px-4 py-3 filter-btn cute-font fs-5" data-filter="babies" style="background-color: var(--bright-green); color: white; border: none;">Babies</button>
+                        <button class="btn rounded-pill px-4 py-3 filter-btn cute-font fs-5" data-filter="learning" style="background-color: var(--bright-purple); color: white; border: none;">Learning Kits</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Grid -->
+            <div class="row g-4 product-grid">
+                <!-- Products will be dynamically generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 position-relative" style="background: linear-gradient(135deg, var(--mint-green) 0%, var(--soft-yellow) 100%);">
+        <!-- Floating clouds -->
+        <div class="floating-element" style="top: 10%; right: 5%;">
+            <i class="fas fa-cloud text-white fs-1 floating" style="font-size: 5rem !important; animation-delay: 0.3s; text-shadow: 0 0 20px white;"></i>
+        </div>
+        <div class="floating-element" style="bottom: 10%; left: 5%;">
+            <i class="fas fa-cloud text-white fs-2 floating" style="font-size: 4rem !important; animation-delay: 1.2s; text-shadow: 0 0 15px white;"></i>
+        </div>
+        
+        <div class="container py-5">
+            <h2 class="text-center section-title display-4 fw-bold mb-5 rainbow-text animate__animated">Our Services</h2>
+            
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100 card-hover animate__animated">
+                        <div class="card-body p-4 text-center">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-4 shadow" style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--baby-pink), var(--peach));">
+                                <i class="fas fa-gift fs-1 text-white bounce" style="font-size: 4rem !important;"></i>
+                            </div>
+                            <h3 class="card-title h3 fw-bold mb-3 text-bright-pink">Gift Wrapping</h3>
+                            <p class="card-text fs-5 cute-font text-bright-pink">
+                                Beautiful, themed gift wrapping with ribbons, bows, and custom tags to make your present extra special.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 col-sm-6">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100 card-hover animate__animated">
+                        <div class="card-body p-4 text-center">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-4 shadow" style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--sky-blue), var(--mint-green));">
+                                <i class="fas fa-user-edit fs-1 text-white floating" style="font-size: 4rem !important; animation-delay: 0.4s;"></i>
+                            </div>
+                            <h3 class="card-title h3 fw-bold mb-3 text-bright-blue">Personalized Gifts</h3>
+                            <p class="card-text fs-5 cute-font text-bright-blue">
+                                Add names, special messages, or custom designs to create a one-of-a-kind gift that's truly unique.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 col-sm-6">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100 card-hover animate__animated">
+                        <div class="card-body p-4 text-center">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-4 shadow" style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--lavender), var(--soft-yellow));">
+                                <i class="fas fa-puzzle-piece fs-1 text-white spin-slow" style="font-size: 4rem !important;"></i>
+                            </div>
+                            <h3 class="card-title h3 fw-bold mb-3 text-bright-purple">Custom Toy Orders</h3>
+                            <p class="card-text fs-5 cute-font text-bright-purple">
+                                Can't find what you're looking for? We'll help source or create custom toys tailored to your specific needs.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 col-sm-6">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100 card-hover animate__animated">
+                        <div class="card-body p-4 text-center">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-4 shadow" style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--peach), var(--baby-pink));">
+                                <i class="fas fa-truck fs-1 text-white bounce" style="font-size: 4rem !important; animation-delay: 0.6s;"></i>
+                            </div>
+                            <h3 class="card-title h3 fw-bold mb-3 text-bright-orange">Home Delivery</h3>
+                            <p class="card-text fs-5 cute-font text-bright-orange">
+                                Fast, reliable delivery with special packaging to ensure your gifts arrive in perfect condition.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 col-sm-6">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100 card-hover animate__animated">
+                        <div class="card-body p-4 text-center">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-4 shadow" style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--mint-green), var(--sky-blue));">
+                                <i class="fas fa-birthday-cake fs-1 text-white floating" style="font-size: 4rem !important;"></i>
+                            </div>
+                            <h3 class="card-title h3 fw-bold mb-3 text-bright-green">Birthday Kits</h3>
+                            <p class="card-text fs-5 cute-font text-bright-green">
+                                Complete birthday decoration kits with balloons, banners, and party favors for unforgettable celebrations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 col-sm-6">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100 card-hover animate__animated">
+                        <div class="card-body p-4 text-center">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-4 shadow" style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--soft-yellow), var(--lavender));">
+                                <i class="fas fa-headset fs-1 text-white spin-slow" style="font-size: 4rem !important; animation-duration: 8s;"></i>
+                            </div>
+                            <h3 class="card-title h3 fw-bold mb-3 text-bright-teal">Toy Consultation</h3>
+                            <p class="card-text fs-5 cute-font text-bright-teal">
+                                Need help choosing the perfect gift? Our toy experts are here to help you find the ideal present.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 position-relative" style="background: linear-gradient(135deg, var(--baby-pink) 0%, var(--lavender) 100%);">
+        <!-- Moving hearts and sparkles -->
+        <div id="moving-icons"></div>
+        
+        <div class="container py-5">
+            <h2 class="text-center section-title display-4 fw-bold mb-5 rainbow-text animate__animated">Contact Us</h2>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                        <div class="card-body p-4 p-md-5" style="background: rgba(255, 255, 255, 0.95);">
+                            <form id="contactForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control rounded-3 border-3" id="name" placeholder="Your Name" required style="border-color: #ff1493 !important;">
+                                            <label for="name" class="text-bright-pink"><i class="fas fa-user me-2"></i> Your Name</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control rounded-3 border-3" id="email" placeholder="Your Email" required style="border-color: #00bfff !important;">
+                                            <label for="email" class="text-bright-blue"><i class="fas fa-envelope me-2"></i> Email Address</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <div class="form-floating">
+                                        <input type="tel" class="form-control rounded-3 border-3" id="phone" placeholder="Your Phone" style="border-color: #32cd32 !important;">
+                                        <label for="phone" class="text-bright-green"><i class="fas fa-phone me-2"></i> Phone Number</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <div class="form-floating">
+                                        <textarea class="form-control rounded-3 border-3" id="message" placeholder="Your Message" style="height: 150px; border-color: #ff8c00 !important;" required></textarea>
+                                        <label for="message" class="text-bright-orange"><i class="fas fa-comment-dots me-2"></i> Your Message</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-glow rounded-pill px-5 py-3 fw-bold fs-5 ripple cute-font">
+                                        Send Message <i class="fas fa-paper-plane ms-2"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-5 position-relative" style="background: linear-gradient(135deg, var(--soft-yellow) 0%, var(--peach) 100%);">
+        <div class="container py-5">
+            <h2 class="text-center section-title display-4 fw-bold mb-5 rainbow-text animate__animated">Find Us</h2>
+            
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                        <div class="card-body p-5" style="background: rgba(255, 255, 255, 0.95);">
+                            <h3 class="h2 fw-bold mb-4 rainbow-text">Visit Our Store</h3>
+                            <p class="mb-4 fs-5 text-bright-pink">
+                                <i class="fas fa-map-marker-alt me-2"></i> 
+                                <strong>Address:</strong> 123 Joy Street, Rainbow District, Happyville 56789
+                            </p>
+                            <p class="mb-4 fs-5 text-bright-blue">
+                                <i class="fas fa-clock me-2"></i> 
+                                <strong>Opening Hours:</strong> Mon-Sat: 9:00 AM - 8:00 PM, Sun: 10:00 AM - 6:00 PM
+                            </p>
+                            <p class="mb-4 fs-5 text-bright-green">
+                                <i class="fas fa-phone me-2"></i> 
+                                <strong>Phone:</strong> (123) 456-7890
+                            </p>
+                            <p class="mb-4 fs-5 text-bright-purple">
+                                <i class="fas fa-envelope me-2"></i> 
+                                <strong>Email:</strong> hello@toysngifts.com
+                            </p>
+                            
+                            <div class="mt-5">
+                                <h4 class="h4 fw-bold mb-3 rainbow-text">Follow Us</h4>
+                                <div class="d-flex gap-3">
+                                    <a href="#" class="rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 60px; height: 60px; background: linear-gradient(45deg, #ff1493, #00bfff);">
+                                        <i class="fab fa-facebook-f fs-4 text-white bounce"></i>
+                                    </a>
+                                    <a href="#" class="rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 60px; height: 60px; background: linear-gradient(45deg, #00bfff, #32cd32);">
+                                        <i class="fab fa-instagram fs-4 text-white bounce" style="animation-delay: 0.2s;"></i>
+                                    </a>
+                                    <a href="#" class="rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 60px; height: 60px; background: linear-gradient(45deg, #ffff00, #ff8c00);">
+                                        <i class="fab fa-tiktok fs-4 text-white bounce" style="animation-delay: 0.4s;"></i>
+                                    </a>
+                                    <a href="#" class="rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 60px; height: 60px; background: linear-gradient(45deg, #9370db, #ff1493);">
+                                        <i class="fab fa-pinterest-p fs-4 text-white bounce" style="animation-delay: 0.6s;"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="position-relative rounded-4 overflow-hidden border-5 border-white shadow-lg">
+                        <!-- Pulsing pin icon -->
+                        <div class="position-absolute top-50 start-50 translate-middle" style="z-index: 10;">
+                            <i class="fas fa-map-pin text-danger fs-1 pulse-glow" style="font-size: 5rem !important; filter: drop-shadow(0 0 10px rgba(255,0,0,0.7));"></i>
+                        </div>
+                        
+                        <!-- Map placeholder with cute background -->
+                        <div class="d-flex align-items-center justify-content-center" style="height: 450px; background: linear-gradient(135deg, #e6e6fa, #98fb98);">
+                            <div class="text-center p-4">
+                                <i class="fas fa-map-marked-alt fs-1 mb-3 text-bright-pink" style="font-size: 4rem !important;"></i>
+                                <h4 class="h3 fw-bold rainbow-text">Our Magical Store</h4>
+                                <p class="fs-5 cute-font mt-3 text-bright-blue">Visit us in the heart of Happyville!</p>
+                                <div class="mt-4">
+                                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="rounded-3 shadow" style="width: 100%; max-width: 400px; height: 200px; object-fit: cover;" alt="Toy store location">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-white py-5 position-relative" style="background: linear-gradient(135deg, #ff1493 0%, #9370db 100%);">
+        <!-- Floating stars in footer -->
+        <div id="footer-stars"></div>
+        
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center me-3 shadow" style="width: 70px; height: 70px; background: rgba(255,255,255,0.2); border: 3px solid white;">
+                            <i class="fas fa-gift fs-3 text-white" style="font-size: 2.5rem !important;"></i>
+                        </div>
+                        <div>
+                            <h2 class="h2 mb-0 text-white">ToysN'Gifts</h2>
+                            <p class="mb-0 cute-font" style="color: rgba(255,255,255,0.9);">Unwrap joy every day</p>
+                        </div>
+                    </div>
+                    <p class="mb-4 fs-5" style="color: rgba(255,255,255,0.9);">
+                        Bringing joy and wonder through magical toys and gifts since 2010. Unwrap happiness with us!
+                    </p>
+                    <p class="mb-0 fs-5 cute-font">
+                        <i class="fas fa-heart text-danger me-1 bounce"></i> Made with love by the ToysN'Gifts team
+                    </p>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h3 class="h4 fw-bold mb-4">Quick Links</h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><a href="#home" class="text-white text-decoration-none fs-5 cute-font">Home</a></li>
+                        <li class="mb-3"><a href="#about" class="text-white text-decoration-none fs-5 cute-font">About Us</a></li>
+                        <li class="mb-3"><a href="#products" class="text-white text-decoration-none fs-5 cute-font">Products</a></li>
+                        <li class="mb-3"><a href="#services" class="text-white text-decoration-none fs-5 cute-font">Services</a></li>
+                        <li class="mb-3"><a href="#contact" class="text-white text-decoration-none fs-5 cute-font">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h3 class="h4 fw-bold mb-4">Shop Categories</h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><a href="#" class="text-white text-decoration-none fs-5 cute-font">Educational Toys</a></li>
+                        <li class="mb-3"><a href="#" class="text-white text-decoration-none fs-5 cute-font">Plush Toys</a></li>
+                        <li class="mb-3"><a href="#" class="text-white text-decoration-none fs-5 cute-font">Building Blocks</a></li>
+                        <li class="mb-3"><a href="#" class="text-white text-decoration-none fs-5 cute-font">Board Games</a></li>
+                        <li class="mb-3"><a href="#" class="text-white text-decoration-none fs-5 cute-font">Outdoor Play</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h3 class="h4 fw-bold mb-4">Newsletter</h3>
+                    <p class="mb-3 fs-5" style="color: rgba(255,255,255,0.9);">
+                        Subscribe to get updates on new arrivals, special offers, and magical toy news!
+                    </p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control rounded-start-pill border-0" placeholder="Your email">
+                        <button class="btn btn-light rounded-end-pill px-4" type="button">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h4 class="h5 fw-bold mb-3">Secure Payment</h4>
+                        <div class="d-flex gap-2">
+                            <i class="fab fa-cc-visa fs-3 bg-white p-2 rounded" style="color: #1a1f71;"></i>
+                            <i class="fab fa-cc-mastercard fs-3 bg-white p-2 rounded" style="color: #eb001b;"></i>
+                            <i class="fab fa-cc-paypal fs-3 bg-white p-2 rounded" style="color: #003087;"></i>
+                            <i class="fab fa-cc-apple-pay fs-3 bg-white p-2 rounded"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-5" style="border-color: rgba(255,255,255,0.2);">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0 fs-5">&copy; 2023 ToysN'Gifts. All rights reserved. | Unwrap joy every day!</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="d-flex justify-content-center justify-content-md-end gap-3">
+                        <a href="#" class="text-white"><i class="fab fa-facebook-f fs-4 bounce"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram fs-4 bounce" style="animation-delay: 0.1s;"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-twitter fs-4 bounce" style="animation-delay: 0.2s;"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-pinterest fs-4 bounce" style="animation-delay: 0.3s;"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube fs-4 bounce" style="animation-delay: 0.4s;"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Product data with DIFFERENT images for each category
+        const products = [
+            // TOYS - Different images
+            { id: 1, name: "Rainbow Plush Unicorn", description: "Soft and cuddly unicorn with rainbow mane", price: "$24.99", category: "toys", image: "https://images.unsplash.com/photo-1558682587-874c1e5c2d8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 2, name: "Educational Building Blocks", description: "Colorful blocks for creative construction", price: "$32.50", category: "learning", image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 3, name: "Personalized Name Puzzle", description: "Custom wooden puzzle with child's name", price: "$28.75", category: "gifts", image: "https://images.unsplash.com/photo-1589241061063-f6e8d51e2e5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 4, name: "Baby Sensory Toy Set", description: "Soft toys for baby's sensory development", price: "$19.99", category: "babies", image: "https://images.unsplash.com/photo-1562259613-47e638c7f7c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 5, name: "Magic Science Kit", description: "Fun experiments for curious kids", price: "$35.00", category: "learning", image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 6, name: "Cuddly Teddy Bear", description: "Classic teddy bear with heart-shaped nose", price: "$22.99", category: "toys", image: "https://images.unsplash.com/photo-1542884748-6b0d341c53d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 7, name: "Birthday Gift Basket", description: "Curated selection of toys and treats", price: "$45.00", category: "gifts", image: "https://images.unsplash.com/photo-1531581147764-638d208bd90f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 8, name: "Musical Activity Gym", description: "Interactive gym for baby development", price: "$65.00", category: "babies", image: "https://images.unsplash.com/photo-1562259613-3c15d5b37e0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 9, name: "Robot Coding Kit", description: "Learn coding basics with this fun robot", price: "$52.99", category: "learning", image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 10, name: "Princess Dress-Up Set", description: "Complete costume with accessories", price: "$29.99", category: "toys", image: "https://images.unsplash.com/photo-1593990965121-7d5d6d4f2c6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 11, name: "Personalized Story Book", description: "Custom book featuring child as the hero", price: "$26.50", category: "gifts", image: "https://images.unsplash.com/photo-1544716278-e513176f20b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 12, name: "Soft Baby Rattles", description: "Set of colorful sensory rattles", price: "$15.99", category: "babies", image: "https://images.unsplash.com/photo-1562259613-47e638c7f7c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 13, name: "Magnetic Building Tiles", description: "Creative construction with magnets", price: "$42.00", category: "learning", image: "https://images.unsplash.com/photo-1587654780298-8c6d6b2c8b2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 14, name: "Remote Control Car", description: "Fast RC car with rechargeable battery", price: "$38.75", category: "toys", image: "https://images.unsplash.com/photo-1581235720706-9856d6d1b7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 15, name: "Gift Wrapping Service", description: "Beautiful themed gift wrapping", price: "$5.99", category: "gifts", image: "https://images.unsplash.com/photo-1531581147764-638d208bd90f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 16, name: "Baby's First Blocks", description: "Shape sorting blocks for toddlers", price: "$18.50", category: "babies", image: "https://images.unsplash.com/photo-1562259613-3c15d5b37e0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 17, name: "Solar System Model Kit", description: "Build and paint your own solar system", price: "$31.99", category: "learning", image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 18, name: "Dollhouse with Furniture", description: "Complete dollhouse with miniature furniture", price: "$89.99", category: "toys", image: "https://images.unsplash.com/photo-1593990965121-7d5d6d4f2c6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 19, name: "Custom Engraved Locket", description: "Personalized jewelry keepsake", price: "$34.99", category: "gifts", image: "https://images.unsplash.com/photo-1589241061063-f6e8d51e2e5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 20, name: "Baby Play Mat", description: "Interactive play mat with activities", price: "$48.00", category: "babies", image: "https://images.unsplash.com/photo-1562259613-47e638c7f7c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" }
+        ];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generate product cards
+            renderProducts();
+            
+            // Create animated stars
+            createStars();
+            createFooterStars();
+            
+            // Initialize filter buttons
+            initFilterButtons();
+            
+            // Initialize smooth scrolling
+            initSmoothScroll();
+            
+            // Initialize mobile menu animation
+            initMobileMenu();
+            
+            // Initialize form submission
+            initContactForm();
+            
+            // Add scroll animations
+            initScrollAnimations();
+            
+            // Create floating bubbles
+            createFloatingBubbles();
+            
+            // Create confetti
+            createConfetti();
+            
+            // Create moving icons in contact section
+            createMovingIcons();
+            
+            // Add ripple effect to buttons
+            initRippleEffect();
+            
+            // Shop now button event
+            document.getElementById('shop-now-btn').addEventListener('click', function() {
+                document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+                createConfetti();
+            });
+        });
+
+        // Render product cards
+        function renderProducts(filter = 'all') {
+            const productGrid = document.querySelector('.product-grid');
+            if (!productGrid) return;
+            
+            productGrid.innerHTML = '';
+            
+            const filteredProducts = filter === 'all' 
+                ? products 
+                : products.filter(product => product.category === filter);
+            
+            filteredProducts.forEach((product, index) => {
+                const productCard = document.createElement('div');
+                productCard.className = 'col-md-6 col-lg-4 col-xl-3 product-card';
+                productCard.setAttribute('data-category', product.category);
+                
+                // Set category-specific colors
+                let categoryColor = '#ff1493'; // Default pink for toys
+                if (product.category === 'gifts') categoryColor = '#00bfff';
+                if (product.category === 'babies') categoryColor = '#32cd32';
+                if (product.category === 'learning') categoryColor = '#9370db';
+                
+                productCard.innerHTML = `
+                    <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden card-hover animate__animated">
+                        <div class="position-relative overflow-hidden" style="height: 220px;">
+                            <img src="${product.image}" class="card-img-top h-100 w-100 object-cover product-image" alt="${product.name}" style="object-fit: cover;">
+                            <div class="shimmer-effect position-absolute top-0 start-0 w-100 h-100"></div>
+                            <span class="position-absolute top-0 end-0 m-3 badge rounded-pill px-3 py-2 cute-font" style="background: ${categoryColor}; font-size: 0.9rem;">
+                                ${product.category.charAt(0).toUpperCase() + product.category.slice(1)}
+                            </span>
+                        </div>
+                        <div class="card-body d-flex flex-column p-4" style="background: white;">
+                            <h5 class="card-title fw-bold fs-4" style="color: ${categoryColor};">${product.name}</h5>
+                            <p class="card-text flex-grow-1 cute-font fs-5" style="color: ${categoryColor};">${product.description}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h4 fw-bold mb-0" style="color: ${categoryColor};">${product.price}</span>
+                                <button class="btn btn-sm rounded-pill px-4 py-2 fw-bold btn-glow add-to-cart ripple cute-font" data-id="${product.id}" style="background: ${categoryColor}; border: none;">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                productGrid.appendChild(productCard);
+                
+                // Add animation with delay
+                setTimeout(() => {
+                    productCard.querySelector('.card').classList.add('animate__fadeInUp');
+                }, index * 100);
+            });
+            
+            // Add to cart functionality
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Initialize filter buttons
+        function initFilterButtons() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active');
+                        btn.style.transform = 'scale(1)';
+                    });
+                    this.classList.add('active');
+                    this.style.transform = 'scale(1.05)';
+                    
+                    // Filter products
+                    const filter = this.getAttribute('data-filter');
+                    renderProducts(filter);
+                    
+                    // Add confetti for visual feedback
+                    createConfetti();
+                });
+            });
+        }
+
+        // Create animated stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars-container');
+            if (!starsContainer) return;
+            
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random position
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                
+                // Random size
+                const size = Math.random() * 5 + 2;
+                
+                // Random animation delay
+                const delay = Math.random() * 5;
+                
+                // Random color
+                const colors = ['#fff', '#ff1493', '#00bfff', '#ffff00', '#32cd32', '#9370db', '#ff8c00'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDelay = `${delay}s`;
+                star.style.backgroundColor = color;
+                star.style.animation = `blink ${Math.random() * 3 + 2}s infinite`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create stars in footer
+        function createFooterStars() {
+            const footerStars = document.getElementById('footer-stars');
+            if (!footerStars) return;
+            
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random position
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                
+                // Random size
+                const size = Math.random() * 4 + 1;
+                
+                // Random animation delay
+                const delay = Math.random() * 5;
+                
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDelay = `${delay}s`;
+                star.style.backgroundColor = 'rgba(255,255,255,0.9)';
+                star.style.animation = `blink ${Math.random() * 3 + 2}s infinite`;
+                
+                footerStars.appendChild(star);
+            }
+        }
+
+        // Initialize smooth scrolling
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Add visual feedback with confetti
+                        createConfetti();
+                    }
+                });
+            });
+        }
+
+        // Initialize mobile menu
+        function initMobileMenu() {
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            const navbarCollapse = document.querySelector('.navbar-collapse');
+            
+            if (navbarToggler && navbarCollapse) {
+                navbarToggler.addEventListener('click', function() {
+                    navbarCollapse.classList.toggle('show');
+                    this.querySelector('i').classList.toggle('fa-bars');
+                    this.querySelector('i').classList.toggle('fa-times');
+                });
+                
+                // Close mobile menu when clicking a link
+                document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (navbarCollapse.classList.contains('show')) {
+                            navbarCollapse.classList.remove('show');
+                            navbarToggler.querySelector('i').classList.add('fa-bars');
+                            navbarToggler.querySelector('i').classList.remove('fa-times');
+                        }
+                    });
+                });
+            }
+        }
+
+        // Initialize contact form
+        function initContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            if (!contactForm) return;
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                
+                // Show success message with confetti
+                createConfetti();
+                
+                // Create success message
+                const successMsg = document.createElement('div');
+                successMsg.className = 'alert alert-success alert-dismissible fade show mt-4';
+                successMsg.innerHTML = `
+                    <strong>Thank you, ${name}!</strong> We'll contact you at ${email} soon.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                contactForm.appendChild(successMsg);
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Remove success message after 5 seconds
+                setTimeout(() => {
+                    successMsg.remove();
+                }, 5000);
+            });
+        }
+
+        // Add to cart functionality
+        function addToCart(productId) {
+            // In a real application, this would add the product to a cart state
+            const cartBadge = document.getElementById('cart-count');
+            if (cartBadge) {
+                let currentCount = parseInt(cartBadge.textContent);
+                cartBadge.textContent = currentCount + 1;
+                
+                // Add animation to the badge
+                cartBadge.classList.add('animate__animated', 'animate__bounce');
+                setTimeout(() => {
+                    cartBadge.classList.remove('animate__animated', 'animate__bounce');
+                }, 1000);
+            }
+            
+            // Show feedback to user
+            const product = products.find(p => p.id == productId);
+            if (product) {
+                // Create a temporary notification
+                const notification = document.createElement('div');
+                notification.className = 'position-fixed bottom-0 end-0 m-3 p-3 rounded-3 shadow-lg animate__animated animate__fadeInUp';
+                notification.style.backgroundColor = 'rgba(255, 20, 147, 0.95)';
+                notification.style.zIndex = '1050';
+                notification.style.border = '3px solid white';
+                notification.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle text-white me-2 fs-4"></i>
+                        <div class="cute-font fs-5 text-white">
+                            <strong>${product.name}</strong> added to cart!
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Add confetti
+                createConfetti();
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.classList.add('animate__fadeOutDown');
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 500);
+                }, 3000);
+            }
+        }
+
+        // Initialize scroll animations
+        function initScrollAnimations() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.classList.contains('section-title')) {
+                            entry.target.classList.add('animate__fadeInDown');
+                        } else if (entry.target.classList.contains('card')) {
+                            entry.target.classList.add('animate__fadeInUp');
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all cards and sections
+            document.querySelectorAll('.card, .section-title').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Create floating bubbles animation
+        function createFloatingBubbles() {
+            const colors = ['#ff1493', '#00bfff', '#ffff00', '#32cd32', '#9370db', '#ff8c00'];
+            
+            for (let i = 0; i < 20; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('floating-element');
+                
+                // Random properties
+                const size = Math.random() * 60 + 20;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 15 + 10;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${left}%`;
+                bubble.style.bottom = '-50px';
+                bubble.style.borderRadius = '50%';
+                bubble.style.backgroundColor = color;
+                bubble.style.opacity = '0.4';
+                bubble.style.animation = `float ${duration}s infinite ease-in-out`;
+                bubble.style.animationDelay = `${delay}s`;
+                
+                document.body.appendChild(bubble);
+                
+                // Remove bubble when animation ends and create new one
+                setTimeout(() => {
+                    if (bubble.parentNode) {
+                        bubble.parentNode.removeChild(bubble);
+                    }
+                }, (duration + delay) * 1000);
+            }
+            
+            // Create new bubbles periodically
+            setInterval(createFloatingBubbles, 10000);
+        }
+
+        // Create confetti animation
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti-container');
+            if (!confettiContainer) return;
+            
+            const colors = ['#ff1493', '#00bfff', '#ffff00', '#32cd32', '#9370db', '#ff8c00'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // Random properties
+                const size = Math.random() * 10 + 5;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 1;
+                const duration = Math.random() * 3 + 2;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const shape = Math.random() > 0.5 ? '50%' : '0';
+                
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.left = `${left}%`;
+                confetti.style.top = '-20px';
+                confetti.style.backgroundColor = color;
+                confetti.style.borderRadius = shape;
+                confetti.style.animation = `confetti-fall ${duration}s linear forwards`;
+                confetti.style.animationDelay = `${delay}s`;
+                
+                confettiContainer.appendChild(confetti);
+                
+                // Remove confetti when animation ends
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, (duration + delay) * 1000);
+            }
+        }
+
+        // Create moving icons in contact section
+        function createMovingIcons() {
+            const movingIconsContainer = document.getElementById('moving-icons');
+            if (!movingIconsContainer) return;
+            
+            const icons = ['fa-heart', 'fa-star', 'fa-gem', 'fa-bell', 'fa-diamond'];
+            const colors = ['#ff1493', '#00bfff', '#ffff00', '#32cd32', '#9370db', '#ff8c00'];
+            
+            for (let i = 0; i < 15; i++) {
+                const icon = document.createElement('div');
+                icon.classList.add('floating-element');
+                
+                // Random properties
+                const size = Math.random() * 40 + 20;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const iconType = icons[Math.floor(Math.random() * icons.length)];
+                
+                icon.style.width = `${size}px`;
+                icon.style.height = `${size}px`;
+                icon.style.left = `${left}%`;
+                icon.style.top = `${top}%`;
+                icon.style.color = color;
+                icon.style.animation = `float ${duration}s infinite ease-in-out`;
+                icon.style.animationDelay = `${delay}s`;
+                icon.innerHTML = `<i class="fas ${iconType} fs-3"></i>`;
+                
+                movingIconsContainer.appendChild(icon);
+            }
+        }
+
+        // Initialize ripple effect for buttons
+        function initRippleEffect() {
+            const buttons = document.querySelectorAll('.ripple');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Remove existing ripple
+                    const existingRipple = this.querySelector('.ripple-effect');
+                    if (existingRipple) {
+                        existingRipple.remove();
+                    }
+                    
+                    // Create new ripple
+                    const ripple = document.createElement('span');
+                    ripple.classList.add('ripple-effect');
+                    
+                    // Get button dimensions
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    // Set ripple styles
+                    ripple.style.width = ripple.style.height = `${size}px`;
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    ripple.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.position = 'absolute';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.animation = 'ripple 0.6s linear';
+                    
+                    this.appendChild(ripple);
+                    
+                    // Remove ripple after animation
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
